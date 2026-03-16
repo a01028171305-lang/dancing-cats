@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 페이지 🐱</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #6a1b9a;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-body {
+            padding: 16px 20px;
+        }
+        .card-body h3 {
+            color: #4a148c;
+            margin-bottom: 6px;
+        }
+        .card-body p {
+            color: #777;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .btn-wrap {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .btn {
+            background: #7c4dff;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #651fff; }
+
+        .paw-trail {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            opacity: 0;
+            animation: fade-paw 1s forwards;
+            z-index: 9999;
+        }
+        @keyframes fade-paw {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.5) rotate(20deg) translateY(-30px); }
+        }
+    </style>
+</head>
+<body>
+    <h1>🐱 고양이 갤러리 🐱</h1>
+    <p class="subtitle">클릭할 때마다 새로운 고양이를 만나보세요!</p>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="btn-wrap">
+        <button class="btn" onclick="loadCats()">🐾 고양이 더 보기</button>
+    </div>
+
+    <script>
+        const catInfo = [
+            { name: "먼치킨", desc: "짧은 다리가 매력적인 귀여운 고양이" },
+            { name: "러시안 블루", desc: "은빛 털과 초록 눈이 아름다운 고양이" },
+            { name: "페르시안", desc: "풍성한 털과 납작한 코가 특징인 고양이" },
+            { name: "스코티시 폴드", desc: "접힌 귀가 사랑스러운 고양이" },
+            { name: "샴", desc: "파란 눈과 포인트 무늬가 우아한 고양이" },
+            { name: "메인쿤", desc: "대형 고양이의 대표, 온순한 거인" },
+            { name: "벵갈", desc: "야생적인 무늬가 멋진 활발한 고양이" },
+            { name: "노르웨이 숲", desc: "북유럽 출신의 털이 풍성한 고양이" },
+            { name: "터키시 앙고라", desc: "하얗고 우아한 자태를 가진 고양이" },
+            { name: "아비시니안", desc: "호기심 많고 활발한 고양이" },
+            { name: "랙돌", desc: "안기면 축 늘어지는 순한 고양이" },
+            { name: "브리티시 숏헤어", desc: "통통하고 동글동글한 영국 고양이" },
+        ];
+
+        let index = 0;
+
+        function loadCats() {
+            const gallery = document.getElementById('gallery');
+            for (let i = 0; i < 6; i++) {
+                const info = catInfo[(index + i) % catInfo.length];
+                const seed = Date.now() + i + index;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="https://cataas.com/cat?width=400&height=300&t=${seed}" alt="${info.name}" loading="lazy">
+                    <div class="card-body">
+                        <h3>${info.name}</h3>
+                        <p>${info.desc}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            }
+            index += 6;
+        }
+
+        // 마우스를 움직이면 발자국 이펙트
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.92) {
+                const paw = document.createElement('span');
+                paw.className = 'paw-trail';
+                paw.textContent = '🐾';
+                paw.style.left = e.pageX + 'px';
+                paw.style.top = e.pageY + 'px';
+                paw.style.position = 'absolute';
+                document.body.appendChild(paw);
+                setTimeout(() => paw.remove(), 1000);
+            }
+        });
+
+        // 초기 로드
+        loadCats();
+    </script>
+</body>
+</html>
